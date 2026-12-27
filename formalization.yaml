@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Existence of Hadamard Matrices for All Orders 4k <= 664"
+  description: >-
+    Formalizes in Lean 4 (v4.36.0 / Mathlib v4.36.0) the existence of real Hadamard
+    matrices for all 167 orders 4 * k <= 664 (0 <= k <= 166), proving
+    Hadamard.HadamardConjecture.variants.first_cases (668 <= hadamardConstant) via
+    integer orthogonality, Kronecker products, Paley Type I and Type II constructions
+    over Galois fields, Miyamoto's 1991 H(4q) construction, and kernel-decided
+    Goethals-Seidel circulant quadruples.
+  authors:
+    - "Hadamard First Cases 668 Contributors"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Hadamard First Cases 668 Contributors"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B20", "68V20"]
+
+sources:
+  - title: "A Hadamard matrix of order 428"
+    authors:
+      - "Hadi Kharaghani"
+      - "Behruz Tayfeh-Rezaie"
+    id: "https://doi.org/10.1002/jcd.20043"
+    type: "article"
+    location: "Journal of Combinatorial Designs 13(6):435-440, 2005"
+    relationship: "independently-proves"
+    note: >-
+      Establishes order 428 (k = 107), completing existence of Hadamard matrices for
+      all orders 4k <= 664; formalized here via a direct kernel-verified length-107
+      Goethals-Seidel quadruple together with all remaining 166 orders.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On orthogonal matrices"
+    authors:
+      - "Raymond E. A. C. Paley"
+    id: "https://doi.org/10.1002/sapm1933121311"
+    type: "article"
+    location: "Journal of Mathematics and Physics 12:311-320, 1933"
+    relationship: "formalizes"
+    note: "Paley Type I (q + 1, q = 3 mod 4) and Type II (2(q + 1), q = 1 mod 4) over GaloisField p r."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A skew Hadamard matrix of order 36"
+    authors:
+      - "Jean-Marie Goethals"
+      - "Johan J. Seidel"
+    id: "https://doi.org/10.1017/S144678870000673X"
+    type: "article"
+    location: "Journal of the Australian Mathematical Society 11:343-344, 1970"
+    relationship: "formalizes"
+    note: "Goethals-Seidel 4 x 4 circulant/back-circulant array over ZMod m."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A construction of Hadamard matrices"
+    authors:
+      - "Masahiko Miyamoto"
+    id: "https://doi.org/10.1016/0097-3165(91)90007-4"
+    type: "article"
+    location: "Journal of Combinatorial Theory, Series A 57(1):86-108, 1991"
+    relationship: "adapts"
+    note: >-
+      Adapted in Miyamoto.lean in a primitive-root-free, unnormalized-K block form
+      constructing H(4q) from H(q - 1) for prime powers q = p^r = 1 (mod 4).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: HadamardConjecture.variants.first_cases"
+    authors:
+      - "Google DeepMind Formal Conjectures Contributors"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "formalization"
+    location: "FormalConjectures/Wikipedia/Hadamard.lean"
+    relationship: "background"
+    note: "Upstream statement specification for IsHadamard, hadamardConstant, and first_cases."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete proof of Hadamard.HadamardConjecture.variants.first_cases
+    (668 <= hadamardConstant) establishing real Hadamard matrices for all 167 orders
+    4 * k with 0 <= k <= 166, with zero sorry, zero admit, zero native_decide, and
+    zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 / Mathlib"
+      tool_setup: >-
+        Formalized in Lean v4.36.0 against Mathlib v4.36.0; all 167 orders and 16
+        explicit Goethals-Seidel autocorrelation certificates verified in Python and
+        discharged in the Lean kernel via decide.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    All explicit sequence autocorrelations are checked by pure structural recursion
+    in the Lean kernel (checkGSBool) using decide, without native_decide.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Hadamard First Cases 668 Contributors"
+  notes: >-
+    Verified verbatim parity between Challenge.lean and Solution.lean for public
+    imports, definitions, and theorem signature; verified all 167 orders 4k <= 664.
+
+alignment:
+  namespace: "Hadamard"
+  statements:
+    - source: "Hadamard Conjecture first cases (4k <= 664)"
+      lean: "Hadamard.HadamardConjecture.variants.first_cases"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 668 <= hadamardConstant from Hadamard.Internal.exists_realHadamard_four_mul_of_le_166."
+
+acknowledgements: "The Mathlib community, Google DeepMind Formal Conjectures, and the authors of the classical Hadamard matrix constructions."
